@@ -1,7 +1,7 @@
 // Client-safe lookbook try-on constants: no database imports.
 
 export type LookbookGender = "women" | "men";
-export type LookbookSlot = "head" | "top" | "bottom";
+export type LookbookSlot = "head" | "top" | "bottom" | "full";
 
 /** Garment types the try-on knows, which body slot each fills, and who wears it. */
 export const LOOKBOOK_TYPES = [
@@ -10,6 +10,8 @@ export const LOOKBOOK_TYPES = [
   { key: "shirt", label: "Цамц", slot: "top", genders: ["women", "men"] },
   { key: "pants", label: "Өмд", slot: "bottom", genders: ["women", "men"] },
   { key: "skirt", label: "Юбка", slot: "bottom", genders: ["women"] },
+  // A dress covers both the top and the bottom.
+  { key: "dress", label: "Даашинз", slot: "full", genders: ["women"] },
 ] as const satisfies readonly {
   key: string;
   label: string;
@@ -25,7 +27,22 @@ export const LOOKBOOK_GENDERS: { key: LookbookGender; label: string }[] = [
 ];
 
 /** Bottom first, so tops fall over waistbands and hats/hoods over tops. */
-export const SLOT_ORDER: LookbookSlot[] = ["bottom", "top", "head"];
+export const SLOT_ORDER: LookbookSlot[] = ["bottom", "top", "full", "head"];
+
+/**
+ * Puts a garment on: a dress takes off the top and bottom, and a top or
+ * bottom takes off a dress.
+ */
+export function wear<W extends Partial<Record<LookbookSlot, string>>>(worn: W, slot: LookbookSlot, layerId: string): W {
+  const next = { ...worn, [slot]: layerId };
+  if (slot === "full") {
+    delete next.top;
+    delete next.bottom;
+  } else if (slot === "top" || slot === "bottom") {
+    delete next.full;
+  }
+  return next;
+}
 
 export const isLookbookGender = (v: unknown): v is LookbookGender => v === "women" || v === "men";
 
