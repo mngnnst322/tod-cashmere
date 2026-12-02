@@ -5177,12 +5177,14 @@ body:has(.katalog-backdrop) .katalog-card-swatch {
   padding: 8px 48px 0;
   background: var(--color-bg);
 }
+/* Laptops: the large photo wide, then the two side photos as tall 2:3
+   columns, so they show whole. --look-h is the row height. */
 .look-block {
+  --look-h: min(88vh, 38vw);
   display: grid;
-  grid-template-columns: 1.4fr 1fr;
-  grid-template-rows: 1fr 1fr;
+  grid-template-columns: 1fr calc(var(--look-h) * 2 / 3) calc(var(--look-h) * 2 / 3);
+  grid-template-rows: var(--look-h);
   gap: 8px;
-  height: min(92vh, 62vw);
 }
 .look-tile {
   position: relative;
@@ -5197,35 +5199,34 @@ body:has(.katalog-backdrop) .katalog-card-swatch {
   transform: scale(1.03);
 }
 .look-tile--large {
-  grid-row: 1 / span 2;
+  grid-column: 1;
+  grid-row: 1;
+}
+.look-tile--small {
+  grid-row: 1;
 }
 .look-tile .shop-split-label {
   color: #000 !important;
   text-shadow: none;
 }
-/* Men: the large tile mirrors the women's (wide shot on laptops). */
+/* Men: mirrored, the side photos first and the large one on the right. */
 .look-block.is-flipped {
-  grid-template-columns: 1fr 1.4fr;
+  grid-template-columns: calc(var(--look-h) * 2 / 3) calc(var(--look-h) * 2 / 3) 1fr;
 }
 .look-block.is-flipped .look-tile--large {
-  grid-column: 2;
+  grid-column: 3;
 }
-.look-block.is-flipped .look-tile--small {
+.look-block.is-flipped .look-tile--0 {
   grid-column: 1;
 }
-/* Women's large photo: a tall shot in a wide tile, so keep her face in view. */
-.look-block:not(.is-flipped) .look-tile img,
-.look-block .look-tile--large img {
+.look-block.is-flipped .look-tile--1 {
+  grid-column: 2;
+}
+/* The large photos are tall shots in wide tiles: keep the faces in view. */
+.look-tile--large img {
   object-position: center 18%;
 }
-/* Men's large photo has a lot of studio above his head: lift him up. */
 .look-block.is-flipped .look-tile--large img {
-  object-position: center 34%;
-}
-.look-block.is-flipped .look-tile--0 img {
-  object-position: center 12%;
-}
-.look-block.is-flipped .look-tile--1 img {
   object-position: center 30%;
 }
 @media (max-width: 760px) {
@@ -5239,11 +5240,18 @@ body:has(.katalog-backdrop) .katalog-card-swatch {
   .look-block,
   .look-block.is-flipped {
     grid-template-columns: 1fr 1fr;
-    grid-template-rows: 120vw 62vw;
+    grid-template-rows: 120vw 75vw;
     height: auto;
   }
+  .look-block.is-flipped .look-tile--0,
+  .look-block.is-flipped .look-tile--1 {
+    grid-column: auto;
+  }
+  .look-tile--small img {
+    object-position: center 20%;
+  }
   .look-block.is-flipped {
-    grid-template-rows: 150vw 62vw;
+    grid-template-rows: 150vw 75vw;
   }
   .look-tile--large,
   .look-block.is-flipped .look-tile--large {
