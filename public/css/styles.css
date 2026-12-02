@@ -5218,11 +5218,15 @@ body:has(.katalog-backdrop) .katalog-card-swatch {
 .look-block .look-tile--large img {
   object-position: center 18%;
 }
+/* Men's large photo has a lot of studio above his head: lift him up. */
+.look-block.is-flipped .look-tile--large img {
+  object-position: center 34%;
+}
 .look-block.is-flipped .look-tile--0 img {
   object-position: center 12%;
 }
 .look-block.is-flipped .look-tile--1 img {
-  object-position: center 12%;
+  object-position: center 30%;
 }
 @media (max-width: 760px) {
   .look-blocks {

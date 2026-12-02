@@ -42,8 +42,7 @@ const lookBlocks = [
     key: "men",
     href: "/categories/men",
     large: "/images/1207057.jpg",
-    // Bottom small tile: a free Pexels photo (3754251) until our own shoot.
-    small: ["/images/eregtei-tom-90.jpg", "/images/eregtei-delguur.jpg"],
+    small: ["/images/eregtei-tom-90.jpg", "/images/1210048-3.jpg"],
   },
 ] as const;
 
