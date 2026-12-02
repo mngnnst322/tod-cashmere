@@ -35,7 +35,7 @@ const lookBlocks = [
   {
     key: "women",
     href: "/categories/women",
-    large: "/images/0703189.jpg",
+    large: "/images/1206306-01.jpg",
     small: ["/images/woman-holding-coffee-cup-front-view.jpg", "/images/woman-walking-beach-side-view.jpg"],
   },
   {
