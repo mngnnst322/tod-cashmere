@@ -6,6 +6,7 @@ import { LOOKBOOK_TYPES, type LookbookGender } from "@/lib/lookbook";
 import { btnDark, btnSoft, input, label } from "../../ui";
 import { uploadPhoto } from "../shrink-image";
 import { uploadRaw } from "./uploaders";
+import { SizePicker } from "./size-picker";
 
 /** Colour names offered while typing; any other name can still be typed. */
 const OTHER = "__other";
@@ -29,6 +30,8 @@ export function LookbookProductForm({ gender }: { gender: LookbookGender }) {
   // No default: a wrong type left as is puts trousers in the top slot.
   const [type, setType] = useState<string>("");
   const [colorPick, setColorPick] = useState("");
+  // Bumped after a save so the size picker starts empty again.
+  const [resetKey, setResetKey] = useState(0);
   const [photo, setPhoto] = useState<File | null>(null);
   const [layer, setLayer] = useState<File | null>(null);
   const [pending, start] = useTransition();
@@ -68,6 +71,7 @@ export function LookbookProductForm({ gender }: { gender: LookbookGender }) {
             form.reset();
             setType("");
             setColorPick("");
+            setResetKey((k) => k + 1);
             setPhoto(null);
             setLayer(null);
           } catch (err) {
@@ -122,10 +126,10 @@ export function LookbookProductForm({ gender }: { gender: LookbookGender }) {
         <span className={label}>Үнэ (₮)</span>
         <input name="price" type="number" min={1} required className={input} placeholder="289000" />
       </label>
-      <label className="block md:col-span-2">
+      <div className="block md:col-span-2">
         <span className={label}>Размер</span>
-        <input name="sizes" className={input} placeholder="S / M / L (хоосон бол нэг размер)" />
-      </label>
+        <SizePicker key={resetKey} />
+      </div>
 
       <label className={`${btnSoft} cursor-pointer justify-center`}>
         {photo ? `Картын зураг: ${photo.name}` : "Картын зураг (заавал биш)"}

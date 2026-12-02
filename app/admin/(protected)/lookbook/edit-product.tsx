@@ -6,6 +6,7 @@ import { LOOKBOOK_TYPES } from "@/lib/lookbook";
 import { input } from "../../ui";
 import { uploadPhoto } from "../shrink-image";
 import { uploadRaw } from "./uploaders";
+import { SizePicker } from "./size-picker";
 
 type Product = {
   id: string;
@@ -84,7 +85,7 @@ export function EditLookbookProduct({ product, layerId }: { product: Product; la
         aria-label="Үнэ (₮)"
         className={field}
       />
-      <input name="sizes" defaultValue={product.sizes} placeholder="S / M / L" aria-label="Размер" className={field} />
+      <SizePicker defaultValue={product.sizes} small />
       <label className={`${field} cursor-pointer truncate`}>
         {photo ? `Картын зураг: ${photo.name}` : "Картын зураг солих"}
         <input
