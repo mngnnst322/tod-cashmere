@@ -5177,14 +5177,15 @@ body:has(.katalog-backdrop) .katalog-card-swatch {
   padding: 8px 48px 0;
   background: var(--color-bg);
 }
-/* Laptops: the large photo wide, then the two side photos as tall 2:3
-   columns, so they show whole. --look-h is the row height. */
+/* Laptops: a big photo, and beside it a narrow column of two tall 2:3
+   photos stacked, sized so they show whole. --look-h is the block height. */
 .look-block {
-  --look-h: min(88vh, 38vw);
+  --look-h: min(92vh, 62vw);
   display: grid;
-  grid-template-columns: 1fr calc(var(--look-h) * 2 / 3) calc(var(--look-h) * 2 / 3);
-  grid-template-rows: var(--look-h);
+  grid-template-columns: 1fr calc((var(--look-h) - 8px) / 2 * 2 / 3);
+  grid-template-rows: 1fr 1fr;
   gap: 8px;
+  height: var(--look-h);
 }
 .look-tile {
   position: relative;
@@ -5199,28 +5200,28 @@ body:has(.katalog-backdrop) .katalog-card-swatch {
   transform: scale(1.03);
 }
 .look-tile--large {
-  grid-column: 1;
-  grid-row: 1;
-}
-.look-tile--small {
-  grid-row: 1;
+  grid-row: 1 / span 2;
 }
 .look-tile .shop-split-label {
   color: #000 !important;
   text-shadow: none;
 }
-/* Men: mirrored, the side photos first and the large one on the right. */
+/* The side tiles are narrow: smaller label, kept inside the tile. */
+.look-tile--small .shop-split-label {
+  left: 14px;
+  right: 14px;
+  bottom: 16px;
+  font-size: clamp(15px, 1.25vw, 20px);
+}
+/* Men: mirrored, the side column on the left. */
 .look-block.is-flipped {
-  grid-template-columns: calc(var(--look-h) * 2 / 3) calc(var(--look-h) * 2 / 3) 1fr;
+  grid-template-columns: calc((var(--look-h) - 8px) / 2 * 2 / 3) 1fr;
 }
 .look-block.is-flipped .look-tile--large {
-  grid-column: 3;
-}
-.look-block.is-flipped .look-tile--0 {
-  grid-column: 1;
-}
-.look-block.is-flipped .look-tile--1 {
   grid-column: 2;
+}
+.look-block.is-flipped .look-tile--small {
+  grid-column: 1;
 }
 /* The large photos are tall shots in wide tiles: keep the faces in view. */
 .look-tile--large img {
@@ -5242,10 +5243,6 @@ body:has(.katalog-backdrop) .katalog-card-swatch {
     grid-template-columns: 1fr 1fr;
     grid-template-rows: 120vw 75vw;
     height: auto;
-  }
-  .look-block.is-flipped .look-tile--0,
-  .look-block.is-flipped .look-tile--1 {
-    grid-column: auto;
   }
   .look-tile--small img {
     object-position: center 20%;
