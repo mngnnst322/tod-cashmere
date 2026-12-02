@@ -5225,6 +5225,10 @@ body:has(.katalog-backdrop) .katalog-card-swatch {
 .look-block.is-flipped .look-tile--small {
   grid-column: 1;
 }
+/* Women's large photo: a tall shot in a wide tile, so keep her face in view. */
+.look-block:not(.is-flipped) .look-tile--large img {
+  object-position: center 18%;
+}
 .look-block.is-flipped .look-tile--0 img {
   object-position: center 6%;
 }
