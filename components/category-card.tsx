@@ -10,10 +10,14 @@ type Category = typeof categories.$inferSelect;
 export async function CategoryCard({
   category,
   href,
+  image,
 }: {
   category: Category;
   href?: string;
+  /** Photo to show instead of the category's own (e.g. one of its products). */
+  image?: string;
 }) {
+  const src = image ?? category.image;
   const { lang, dict } = await getDict();
   const name = categoryName(category, lang);
   return (
@@ -24,8 +28,8 @@ export async function CategoryCard({
     >
       <div className="category-image">
         <Image
-          src={category.image}
-          unoptimized={isUploadedImage(category.image)}
+          src={src}
+          unoptimized={isUploadedImage(src)}
           alt={name}
           fill
           sizes="(max-width: 768px) 50vw, 25vw"

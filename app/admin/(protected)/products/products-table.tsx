@@ -32,7 +32,7 @@ type Row = {
 const collectionLabel = (c: string) =>
   c === "arrival" ? "Шинэ" : c === "catalog" ? "Каталог" : c === "lookbook" ? "Lookbook" : c;
 
-/** Lookbook garments get their own group at the top of the list. */
+/** Lookbook garments get their own group at the bottom of the list. */
 const LOOKBOOK_GROUP = "__lookbook";
 const groupOf = (p: { collection: string; categorySlug: string }) =>
   p.collection === "lookbook" ? LOOKBOOK_GROUP : p.categorySlug;
@@ -64,8 +64,10 @@ export function ProductsTable({
             v.toLowerCase().includes(q),
           )),
     );
-    const order = [LOOKBOOK_GROUP, ...categories.map((c) => c.slug)];
-    for (const p of filtered) if (!order.includes(groupOf(p))) order.push(groupOf(p));
+    // Shop categories first, the Lookbook garments last.
+    const order = categories.map((c) => c.slug);
+    for (const p of filtered) if (groupOf(p) !== LOOKBOOK_GROUP && !order.includes(groupOf(p))) order.push(groupOf(p));
+    order.push(LOOKBOOK_GROUP);
     return order
       .map((slug) => ({ slug, items: filtered.filter((p) => groupOf(p) === slug) }))
       .filter((g) => g.items.length > 0);

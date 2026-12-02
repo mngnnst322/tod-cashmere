@@ -1,4 +1,5 @@
-import { listCategories, getFeaturedProducts } from "@/lib/products";
+import { listCategories, getFeaturedProducts, listProducts } from "@/lib/products";
+import { isUploadedImage } from "@/lib/format";
 import { CategoryCard } from "@/components/category-card";
 import { ProductCard } from "@/components/product-card";
 import { getDict } from "@/lib/i18n-server";
@@ -9,11 +10,24 @@ export async function generateMetadata() {
 }
 
 export default async function CategoriesPage() {
-  const [categories, featured, { dict }] = await Promise.all([
+  const [all, featured, { dict }, products] = await Promise.all([
     listCategories(),
     getFeaturedProducts(),
     getDict(),
+    listProducts(),
   ]);
+  // Each tile shows a photo the admin uploaded for the category, else the
+  // cover of one of its own products; categories with no products are left out.
+  const categories = all
+    .map((category) => {
+      const first = products.find((p) => p.categorySlug === category.slug && p.image);
+      return {
+        category,
+        image: isUploadedImage(category.image) ? category.image : first?.image,
+        count: products.filter((p) => p.categorySlug === category.slug).length,
+      };
+    })
+    .filter((c) => c.count > 0);
 
   return (
     <>
@@ -25,10 +39,11 @@ export default async function CategoriesPage() {
           </div>
         </div>
         <div className="category-grid">
-          {categories.map((category) => (
+          {categories.map(({ category, image }) => (
             <CategoryCard
               key={category.id}
               category={category}
+              image={image}
               href={`/categories/${category.slug}`}
             />
           ))}
