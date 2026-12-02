@@ -5892,6 +5892,81 @@ body:has(.katalog-backdrop) .katalog-card-swatch {
   font-family: "Cormorant Garamond", Georgia, serif;
 }
 
+/* Home: four photos in a row, then women | men (reference: centred white
+   labels on studio photos). */
+.look-grid {
+  display: grid;
+  gap: 8px;
+  padding: 8px 48px 0;
+  background: var(--color-bg);
+}
+.look-row {
+  display: grid;
+  gap: 8px;
+}
+.look-row--four {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.look-row--two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.look-card {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 3 / 4;
+  background: #e9eaec;
+}
+.look-card--large {
+  aspect-ratio: 4 / 5;
+}
+.look-card img {
+  object-fit: cover;
+  object-position: center 18%;
+  transition: transform 0.6s ease;
+}
+.look-card:hover img {
+  transform: scale(1.03);
+}
+.look-card-label {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 1;
+  transform: translate(-50%, -50%);
+  color: #fff !important;
+  font-size: clamp(18px, 1.9vw, 30px);
+  font-weight: 400 !important;
+  white-space: nowrap;
+  text-shadow: 0 1px 14px rgba(0, 0, 0, 0.45);
+}
+.look-card-label--line {
+  top: 72%;
+  padding-bottom: 6px;
+  border-bottom: 1.5px solid #fff;
+}
+@media (max-width: 760px) {
+  .look-grid {
+    gap: 6px;
+    padding: 6px 12px 0;
+  }
+  .look-row {
+    gap: 6px;
+  }
+  .look-row--four {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .look-row--two {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .look-card-label {
+    font-size: 16px;
+  }
+}
+.look-grid + .section-muted {
+  border-top: 0;
+}
+
 /* Header logo (shop and catalog): black on the white header, white over the
    hero photo and in dark mode. */
 .katalog-logo {

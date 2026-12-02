@@ -74,28 +74,33 @@ export default async function HomePage() {
         <h2 className="made-in-title font-cormorant">{madeIn[lang].title}</h2>
       </section>
 
-      <section className="look-blocks">
-        {lookBlocks.map((block, i) => (
-          <div key={block.key} className={`look-block ${i % 2 ? "is-flipped" : ""}`}>
-            <Link href={block.href} className="look-tile look-tile--large">
-              <Image src={block.large} alt="" fill sizes="(max-width: 760px) 100vw, 58vw" />
-              <span className="shop-split-label">{lookLabels[lang][block.key]}</span>
-            </Link>
-            {/* Top: that gender's sale items; bottom: that gender's shop. */}
-            {block.small.map((src, j) => (
+      {/* A row of four (each gender's sale and shop), then women and men
+          side by side (stacked on phones), labels centred on the photos. */}
+      <section className="look-grid">
+        <div className="look-row look-row--four">
+          {lookBlocks.flatMap((block) =>
+            block.small.map((src, j) => (
               <Link
-                key={j}
+                key={`${block.key}-${j}`}
                 href={j === 0 ? `/sale?gender=${block.key}` : block.href}
-                className={`look-tile look-tile--small look-tile--${j}`}
+                className="look-card"
               >
-                <Image src={src} alt="" fill sizes="(max-width: 760px) 50vw, 42vw" />
-                <span className="shop-split-label">
-                  {j === 0 ? lookLabels[lang].sale : shopLabels[lang][block.key]}
+                <Image src={src} alt="" fill sizes="(max-width: 760px) 50vw, 25vw" />
+                <span className="look-card-label">
+                  {j === 0 ? `${lookLabels[lang][block.key]} ${lookLabels[lang].sale}` : shopLabels[lang][block.key]}
                 </span>
               </Link>
-            ))}
-          </div>
-        ))}
+            )),
+          )}
+        </div>
+        <div className="look-row look-row--two">
+          {lookBlocks.map((block) => (
+            <Link key={block.key} href={block.href} className="look-card look-card--large">
+              <Image src={block.large} alt="" fill sizes="(max-width: 760px) 100vw, 50vw" />
+              <span className="look-card-label look-card-label--line">{lookLabels[lang][block.key]}</span>
+            </Link>
+          ))}
+        </div>
       </section>
 
       <section className="section section-muted section--centered-title" id="arrivals">
