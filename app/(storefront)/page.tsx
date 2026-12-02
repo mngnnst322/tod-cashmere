@@ -74,16 +74,27 @@ export default async function HomePage() {
         <h2 className="made-in-title font-cormorant">{madeIn[lang].title}</h2>
       </section>
 
-      {/* A row of four (each gender's sale and shop), then women and men
-          side by side (stacked on phones), labels centred on the photos. */}
+      {/* Women and men side by side, staggered: the women's two small photos
+          sit above her large one, the men's below his. */}
       <section className="look-grid">
-        <div className="look-row look-row--four">
-          {lookBlocks.flatMap((block) =>
-            block.small.map((src, j) => (
+        {lookBlocks.map((block) => {
+          const g = block.key === "women" ? "w" : "m";
+          return [
+            <Link
+              key={`${g}-large`}
+              href={block.href}
+              className="look-card look-card--large"
+              style={{ gridArea: `${g}l` }}
+            >
+              <Image src={block.large} alt="" fill sizes="(max-width: 760px) 100vw, 50vw" />
+              <span className="look-card-label look-card-label--line">{lookLabels[lang][block.key]}</span>
+            </Link>,
+            ...block.small.map((src, j) => (
               <Link
-                key={`${block.key}-${j}`}
+                key={`${g}-${j}`}
                 href={j === 0 ? `/sale?gender=${block.key}` : block.href}
                 className="look-card"
+                style={{ gridArea: `${g}${j === 0 ? "s" : "d"}` }}
               >
                 <Image src={src} alt="" fill sizes="(max-width: 760px) 50vw, 25vw" />
                 <span className="look-card-label">
@@ -91,16 +102,8 @@ export default async function HomePage() {
                 </span>
               </Link>
             )),
-          )}
-        </div>
-        <div className="look-row look-row--two">
-          {lookBlocks.map((block) => (
-            <Link key={block.key} href={block.href} className="look-card look-card--large">
-              <Image src={block.large} alt="" fill sizes="(max-width: 760px) 100vw, 50vw" />
-              <span className="look-card-label look-card-label--line">{lookLabels[lang][block.key]}</span>
-            </Link>
-          ))}
-        </div>
+          ];
+        })}
       </section>
 
       <section className="section section-muted section--centered-title" id="arrivals">

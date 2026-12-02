@@ -5892,33 +5892,30 @@ body:has(.katalog-backdrop) .katalog-card-swatch {
   font-family: "Cormorant Garamond", Georgia, serif;
 }
 
-/* Home: four photos in a row, then women | men (reference: centred white
-   labels on studio photos). */
+/* Home: women | men side by side, staggered. Four equal columns of width
+   --c; small photos are 3:4 (row --s), the large ones 4:5 over two columns
+   and two rows (--b + --s). */
 .look-grid {
+  --gap: 8px;
+  --c: calc((100vw - 96px - 3 * var(--gap)) / 4);
+  --s: calc(var(--c) * 4 / 3);
+  --b: calc((2 * var(--c) + var(--gap)) * 5 / 4 - var(--s) - var(--gap));
   display: grid;
-  gap: 8px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: var(--s) var(--b) var(--s);
+  grid-template-areas:
+    "ws wd ml ml"
+    "wl wl ml ml"
+    "wl wl ms md";
+  gap: var(--gap);
   padding: 8px 48px 0;
   background: var(--color-bg);
-}
-.look-row {
-  display: grid;
-  gap: 8px;
-}
-.look-row--four {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-}
-.look-row--two {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 .look-card {
   position: relative;
   display: block;
   overflow: hidden;
-  aspect-ratio: 3 / 4;
   background: #e9eaec;
-}
-.look-card--large {
-  aspect-ratio: 4 / 5;
 }
 .look-card img {
   object-fit: cover;
@@ -5947,17 +5944,16 @@ body:has(.katalog-backdrop) .katalog-card-swatch {
 }
 @media (max-width: 760px) {
   .look-grid {
-    gap: 6px;
-    padding: 6px 12px 0;
-  }
-  .look-row {
-    gap: 6px;
-  }
-  .look-row--four {
+    --gap: 6px;
+    --c: calc((100vw - 24px - var(--gap)) / 2);
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .look-row--two {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: calc(var(--c) * 4 / 3) calc((100vw - 24px) * 5 / 4) calc((100vw - 24px) * 5 / 4) calc(var(--c) * 4 / 3);
+    grid-template-areas:
+      "ws wd"
+      "wl wl"
+      "ml ml"
+      "ms md";
+    padding: 6px 12px 0;
   }
   .look-card-label {
     font-size: 16px;
