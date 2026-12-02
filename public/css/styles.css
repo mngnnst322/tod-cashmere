@@ -5207,18 +5207,6 @@ body:has(.katalog-backdrop) .katalog-card-swatch {
 .look-block.is-flipped {
   grid-template-columns: 1fr 1.4fr;
 }
-/* Phones get the tall men's photo, wider screens the wide one. */
-.look-tile .look-only-phone {
-  display: none;
-}
-@media (max-width: 760px) {
-  .look-tile .look-only-phone {
-    display: block;
-  }
-  .look-tile .look-only-wide {
-    display: none;
-  }
-}
 .look-block.is-flipped .look-tile--large {
   grid-column: 2;
 }
@@ -5226,11 +5214,12 @@ body:has(.katalog-backdrop) .katalog-card-swatch {
   grid-column: 1;
 }
 /* Women's large photo: a tall shot in a wide tile, so keep her face in view. */
-.look-block:not(.is-flipped) .look-tile--large img {
+.look-block:not(.is-flipped) .look-tile img,
+.look-block .look-tile--large img {
   object-position: center 18%;
 }
 .look-block.is-flipped .look-tile--0 img {
-  object-position: center 6%;
+  object-position: center 12%;
 }
 .look-block.is-flipped .look-tile--1 img {
   object-position: center 12%;
