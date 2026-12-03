@@ -584,8 +584,11 @@
     gap: 14px;
     cursor: auto;
   }
+  /* Whole word across the phone's width (8 letters). */
   .tryon-word {
     top: 2%;
+    font-size: 17vw;
+    letter-spacing: 0;
   }
   .tryon-stage {
     position: relative;
