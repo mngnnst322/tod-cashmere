@@ -27,6 +27,18 @@ const COLORS = [
   "Хар хөх",
 ];
 
+/** Two- and three-colour knits (stripes, patterns), listed apart. */
+const COLOR_MIXES = [
+  "Хөх-цагаан судалтай",
+  "Хар-цагаан",
+  "Шаргал-хар",
+  "Саарал-бор-цагаан",
+  "Саарал-бор-цайвар",
+  "Хар хүрэн-цайвар хээтэй",
+  "Хүрэн-хар хүрэн судалтай",
+  "Хүрэн саарал цоохор",
+];
+
 /**
  * Admin -> Lookbook: one form for a lookbook garment. It creates the product
  * (name, type, colour, price, sizes, card photo) and its layer together.
@@ -117,11 +129,20 @@ export function LookbookProductForm({ gender }: { gender: LookbookGender }) {
           <option value="" disabled>
             Өнгө сонгох…
           </option>
-          {COLORS.map((c) => (
-            <option key={c} value={c}>
-              {c}
-            </option>
-          ))}
+          <optgroup label="Нэг өнгө">
+            {COLORS.map((c) => (
+              <option key={c} value={c}>
+                {c}
+              </option>
+            ))}
+          </optgroup>
+          <optgroup label="Хослол өнгө">
+            {COLOR_MIXES.map((c) => (
+              <option key={c} value={c}>
+                {c}
+              </option>
+            ))}
+          </optgroup>
           <option value={OTHER}>Өөр өнгө…</option>
         </select>
         {colorPick === OTHER && (
