@@ -58,7 +58,9 @@ export async function getLookbookLooks(lang: Lang): Promise<LookbookLook[]> {
         type: p.lookbookType as LookbookType,
         slot,
         layer: layer.image,
-        thumb: views.flat || p.image,
+        // The garment alone: its flat photo, else its own layer (never the
+        // cover, which shows someone wearing it).
+        thumb: views.flat || layer.image,
         image: p.image,
         soldOut: isSoldOut(p),
       });

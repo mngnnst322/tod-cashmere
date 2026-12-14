@@ -69,7 +69,7 @@ export type LookbookItem = {
   slot: LookbookSlot;
   /** Transparent layer, same size as the model photo. */
   layer: string;
-  /** Photo for the card: the garment alone if there is one, else the cover. */
+  /** Photo for the card: the garment alone (flat photo, else its layer). */
   thumb: string;
   /** Cover photo for the cart line. */
   image: string;
